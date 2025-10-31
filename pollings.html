@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Club Poll & Ratings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .episodes input {
+      margin-right: 8px;
+    }
+
+    .stars input {
+      display: none;
+    }
+
+    .stars label {
+      font-size: 24px;
+      color: #ccc;
+      cursor: pointer;
+    }
+
+    .stars input:checked ~ label,
+    .stars label:hover,
+    .stars label:hover ~ label {
+      color: gold;
+    }
+
+    .submit-btn {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: #2980b9;
+    }
+
+    .results {
+      margin-top: 30px;
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .results p {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Club Poll & Ratings</h2>
+
+    <div class="section episodes">
+      <label>Vote for the next episode:</label>
+      <input type="radio" name="episode" value="Episode 1"> Episode 1: The Beginning<br>
+      <input type="radio" name="episode" value="Episode 2"> Episode 2: The Twist<br>
+      <input type="radio" name="episode" value="Episode 3"> Episode 3: The Reveal<br>
+    </div>
+
+    <div class="section">
+      <label>Select preferred watch time:</label>
+      <select id="watchTime">
+        <option value="6 PM">6 PM</option>
+        <option value="7 PM">7 PM</option>
+        <option value="8 PM">8 PM</option>
+        <option value="9 PM">9 PM</option>
+      </select>
+    </div>
+
+    <div class="section stars">
+      <label>Rate the last episode:</label>
+      <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+      <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+      <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+      <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+      <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+    </div>
+
+    <button class="submit-btn" onclick="submitPoll()">Submit Vote</button>
+
+    <div class="results" id="results" style="display:none;">
+      <h3>Your Submission</h3>
+      <p><strong>Episode Voted:</strong> <span id="resultEpisode"></span></p>
+      <p><strong>Preferred Time:</strong> <span id="resultTime"></span></p>
+      <p><strong>Rating:</strong> <span id="resultRating"></span> stars</p>
+    </div>
+  </div>
+
+  <script>
+    function submitPoll() {
+      const episode = document.querySelector('input[name="episode"]:checked');
+      const time = document.getElementById('watchTime').value;
+      const rating = document.querySelector('input[name="rating"]:checked');
+
+      if (!episode || !rating) {
+        alert("Please select an episode and a rating.");
+        return;
+      }
+
+      document.getElementById('resultEpisode').textContent = episode.value;
+      document.getElementById('resultTime').textContent = time;
+      document.getElementById('resultRating').textContent = rating.value;
+      document.getElementById('results').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
